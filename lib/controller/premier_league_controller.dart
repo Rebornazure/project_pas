@@ -1,41 +1,41 @@
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
-import 'package:project_pas/Models/team_model.dart';
+import 'package:project_pas/models/team_model.dart'; // sesuaikan path file model
 
-class PremierLeagueController extends GetxController {
-  final teams = <Team>[].obs;
-  final isLoading = false.obs;
-  final errorMessage = ''.obs;
-  static final Uri _url = Uri.https(
-    'www.thesportsdb.com',
-    '/api/v1/json/123/search_all_teams.php',
-    {'l': 'English Premier League'},
-  );
+class TeamController extends GetxController {
+  var isLoading = true.obs;
+  var teamList = <Team>[].obs;
 
   @override
   void onInit() {
     super.onInit();
-    getTeams();
+    fetchTeams();
   }
 
-  Future<void> getTeams() async {
-    isLoading.value = true;
-    errorMessage.value = '';
+  void fetchTeams() async {
     try {
-      final response = await http
-          .get(_url)
-          .timeout(const Duration(seconds: 20));
-      if (response.statusCode != 200) {
-        throw Exception('HTTP ${response.statusCode} saat mengambil data tim.');
+      isLoading(true);
+      final uri = Uri.parse(
+        'https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php?l=English%20Premier%20League',
+      );
+      final response = await http.get(
+        uri,
+        headers: const {'Accept': 'application/json'},
+      );
+
+      if (response.statusCode == 200) {
+        final data = premierLeagueModelFromJson(response.body);
+        teamList.assignAll(data.teams);
+      } else {
+        Get.snackbar(
+          'Error',
+          'Gagal mengambil data (${response.statusCode}): ${response.body}',
+        );
       }
-      teams.assignAll(premierLeagueModelFromJson(response.body).teams);
-    } catch (error) {
-      errorMessage.value = error.toString().replaceFirst('Exception: ', '');
-      Get.snackbar('Gagal memuat tim', errorMessage.value);
+    } catch (e) {
+      Get.snackbar('Error', e.toString());
     } finally {
-      isLoading.value = false;
+      isLoading(false);
     }
   }
-
-  Future<void> refreshProduk() => getTeams();
 }

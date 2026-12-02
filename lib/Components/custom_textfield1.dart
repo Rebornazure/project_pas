@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
 
 class CustomTextfield extends StatelessWidget {
-  final String hint;
+  final String hint; // untuk di isikan ketika di panggil
   final TextEditingController txtController;
   final double cornerRadius;
-  final TextInputType keyboardType;
-  final bool obscureText;
-
+  final TextInputType? keyboardType;
   const CustomTextfield({
     super.key,
     required this.hint,
     required this.txtController,
-    this.cornerRadius = 10.0,
-    this.keyboardType = TextInputType.text,
-    this.obscureText = false,
+    required this.cornerRadius,
+    this.keyboardType,
   });
 
   @override
@@ -21,9 +18,8 @@ class CustomTextfield extends StatelessWidget {
     return TextField(
       controller: txtController,
       keyboardType: keyboardType,
-      obscureText: obscureText, 
       decoration: InputDecoration(
-        hintText: hint,
+        hint: Text(hint),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(cornerRadius),
         ),

@@ -1,101 +1,83 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:project_pas/Components/formlabel.dart';
-import 'package:project_pas/Components/mytextfield.dart';
-import 'package:project_pas/controller/login_controller.dart';
+import 'package:project_pas/Components/custom_button.dart';
+import 'package:project_pas/Components/custom_text.dart';
+import 'package:project_pas/Components/custom_textfield.dart';
+import 'package:project_pas/Controller/login_controller.dart';
 
-class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
-
+class LoginPage extends StatelessWidget {
+  LoginPage({super.key});
+  final controller = Get.put(LoginController());
   @override
-  State<LoginPage> createState() => LoginPageState();
-}
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
 
-class LoginPageState extends State<LoginPage> {
-  final LoginController controller = Get.put(LoginController());
-  bool passwordObscured = true;
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Login')),
-    body: SafeArea(
-      child: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 440),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 20),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                const Icon(
-                  Icons.lock_person_outlined,
-                  size: 64,
-                  color: Color(0xFF087E72),
+                SizedBox(height: 80), 
+                CustomText(
+                  text: "Login Page",
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
                 ),
-                const SizedBox(height: 14),
-                const Text(
-                  'Masuk ke Project PAS',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
+                SizedBox(height: 60),
+                const SizedBox(height: 80), 
+                // Username
+                CustomTextField(
+                  hint: "Phone number, email or username",
+                  txtController: controller.txtUsername,
+                  cornerRadius: 10,
+                  obsecureText: false,
+                  prefixIcon: Icons.person,
+                  fillColor: const Color.fromARGB(255, 255, 255, 255),
                 ),
                 const SizedBox(height: 10),
-                const Text(
-                  'Akun latihan: admin123 / admin123',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Color(0xFF667873), fontSize: 12),
+                // Password
+                CustomTextField(
+                  hint: "Password",
+                  txtController: controller.txtPassword,
+                  cornerRadius: 10,
+                  obsecureText: true,
+                  prefixIcon: Icons.lock,
+                  fillColor: const Color.fromARGB(255, 255, 255, 255),
                 ),
-                const SizedBox(height: 26),
-                const FormLabel(label: 'Username'),
-                CustomTextfield(
-                  txtController: controller.txtUsername,
-                  hint: 'Masukkan username',
-                  keyboardType: TextInputType.text,
-                ),
-                const SizedBox(height: 16),
-                const FormLabel(label: 'Password'),
-                TextField(
-                  controller: controller.txtPassword,
-                  obscureText: passwordObscured,
-                  decoration: InputDecoration(
-                    hintText: 'Masukkan password',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    suffixIcon: IconButton(
-                      onPressed: () => setState(
-                        () => passwordObscured = !passwordObscured,
-                      ),
-                      icon: Icon(
-                        passwordObscured
-                            ? Icons.visibility_outlined
-                            : Icons.visibility_off_outlined,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 22),
+                const SizedBox(height: 12),
+                // Button Login
                 Obx(
-                  () => SizedBox(
-                    height: 48,
-                    child: FilledButton(
-                      onPressed: controller.isLoading.value
-                          ? null
-                          : controller.login,
-                      child: controller.isLoading.value
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Text('Login'),
-                    ),
-                  ),
+                  () => controller.isLoading.value
+                      ? Center(child: CircularProgressIndicator())
+                      : SizedBox(
+                          width: double.infinity, 
+                          height: 45,
+
+                          child: CustomButton(
+                            text: "Login",
+                            onPressed: () {
+                              controller.login();
+                            },
+                            cornerRadius: 4,
+                          ),
+                        ),
+                ),
+                const SizedBox(height: 25),
+                CustomText(
+                  text: "Don't have an account? Sign up",
+                  fontSize: 12,
+                  fontWeight: FontWeight.normal,
+                  color: Colors.grey,
                 ),
               ],
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

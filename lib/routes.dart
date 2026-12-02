@@ -1,18 +1,17 @@
 import 'package:get/get.dart';
-import 'Pages/homedrawer_pages.dart';
-import 'Pages/login_pages.dart';
-import 'Pages/transaction_page.dart';
-import 'models/food_model.dart';
+import 'package:project_pas/Pages/login_pages.dart';
+import 'package:project_pas/Pages/menu_drawer.dart';
+import 'package:project_pas/Pages/detail_produk_page.dart';
 
 class Routes {
-  static const String login = '/login';
-  static const String home = '/home';
-  static const String transaction = '/transaction';
 
-  static final List<GetPage<dynamic>> mypages = [
-    GetPage<dynamic>(name: login, page: () => const LoginPage()),
-    GetPage<dynamic>(name: home, page: () => MainMenuDrawer()),
-    GetPage<dynamic>(name: transaction, page: () => TransactionPage(item: Get.arguments as FoodItem),
-    ),
+  static const String login = '/login';
+  static const String menudrawer = '/menudrawer';
+  static const String detailproduk = '/detailproduk';
+ 
+  static final myPages = [
+    GetPage(name: login, page: () => LoginPage()),
+    GetPage(name: menudrawer, page: () => MenuDrawerPage()),
+    GetPage(name: detailproduk, page: () => DetailProdukPage()),
   ];
 }

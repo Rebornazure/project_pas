@@ -3,33 +3,37 @@
 
 import 'dart:convert';
 
-PremierLeagueModel premierLeagueModelFromJson(String source) =>
-    PremierLeagueModel.fromJson(jsonDecode(source) as Map<String, dynamic>);
+PremierLeagueModel premierLeagueModelFromJson(String str) =>
+    PremierLeagueModel.fromJson(json.decode(str));
 
-String premierLeagueModelToJson(PremierLeagueModel model) =>
-    jsonEncode(model.toJson());
+String premierLeagueModelToJson(PremierLeagueModel data) =>
+    json.encode(data.toJson());
 
 class PremierLeagueModel {
-  const PremierLeagueModel({required this.teams});
+  List<Team> teams;
 
-  final List<Team> teams;
+  PremierLeagueModel({
+    required this.teams,
+  });
 
-  factory PremierLeagueModel.fromJson(Map<String, dynamic> json) {
-    final value = json['teams'];
-    return PremierLeagueModel(
-      teams: value is List
-          ? value.whereType<Map<String, dynamic>>().map(Team.fromJson).toList()
-          : const [],
-    );
-  }
+  factory PremierLeagueModel.fromJson(Map<String, dynamic> json) =>
+      PremierLeagueModel(
+        teams: List<Team>.from(json["teams"].map((x) => Team.fromJson(x))),
+      );
 
   Map<String, dynamic> toJson() => {
-    'teams': teams.map((team) => team.toJson()).toList(),
-  };
+        "teams": List<dynamic>.from(teams.map((x) => x.toJson())),
+      };
 }
 
 class Team {
-  const Team({
+  String idTeam;
+  String strTeam;
+  String strStadium;
+  String strBadge;
+  String strDescriptionEn;
+
+  Team({
     required this.idTeam,
     required this.strTeam,
     required this.strStadium,
@@ -37,25 +41,19 @@ class Team {
     required this.strDescriptionEn,
   });
 
-  final String idTeam;
-  final String strTeam;
-  final String strStadium;
-  final String strBadge;
-  final String strDescriptionEn;
-
   factory Team.fromJson(Map<String, dynamic> json) => Team(
-    idTeam: json['idTeam']?.toString() ?? '',
-    strTeam: json['strTeam']?.toString() ?? '',
-    strStadium: json['strStadium']?.toString() ?? '',
-    strBadge: json['strBadge']?.toString() ?? '',
-    strDescriptionEn: json['strDescriptionEn']?.toString() ?? '',
-  );
+        idTeam: json["idTeam"] ?? "",
+        strTeam: json["strTeam"] ?? "",
+        strStadium: json["strStadium"] ?? "",
+        strBadge: json["strBadge"] ?? "",
+        strDescriptionEn: json["strDescriptionEn"] ?? "",
+      );
 
   Map<String, dynamic> toJson() => {
-    'idTeam': idTeam,
-    'strTeam': strTeam,
-    'strStadium': strStadium,
-    'strBadge': strBadge,
-    'strDescriptionEn': strDescriptionEn,
-  };
+        "idTeam": idTeam,
+        "strTeam": strTeam,
+        "strStadium": strStadium,
+        "strBadge": strBadge,
+        "strDescriptionEn": strDescriptionEn,
+      };
 }
