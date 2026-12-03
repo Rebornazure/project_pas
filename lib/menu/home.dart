@@ -3,15 +3,49 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_pas/controller/list_produk_controller.dart';
 import 'package:project_pas/routes.dart';
+import 'package:project_pas/controller/keranjangbelanja_controller.dart';
 
 class HomePage extends StatelessWidget {
   HomePage({super.key});
   final controller = Get.put(ListProdukController());
+  final keranjangController = Get.find<KeranjangBelanjaController>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Home")),
+      appBar: AppBar(
+        title: const Text("Home"),
+        actions: [
+          Obx(
+            () => IconButton(
+              tooltip: 'Keranjang belanja',
+              onPressed: () => Get.toNamed(Routes.keranjangbelanja),
+              icon: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  const Icon(Icons.shopping_cart_outlined),
+                  if (keranjangController.jumlahItem > 0)
+                    Positioned(
+                      right: -8,
+                      top: -7,
+                      child: CircleAvatar(
+                        radius: 9,
+                        backgroundColor: Colors.red,
+                        child: Text(
+                          '${keranjangController.jumlahItem}',
+                          style: const TextStyle(
+                            fontSize: 10,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
       body: Container(
         margin: EdgeInsets.all(10),
         child: Obx(
@@ -113,7 +147,8 @@ class HomePage extends StatelessWidget {
                                     ),
 
                                     Text(
-                                      controller.listProduk[index].harga.toString(),
+                                      controller.listProduk[index].harga
+                                          .toString(),
                                       style: const TextStyle(
                                         fontSize: 20,
                                         fontWeight: FontWeight.bold,

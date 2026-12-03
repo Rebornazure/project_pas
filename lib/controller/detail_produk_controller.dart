@@ -1,17 +1,17 @@
 import 'package:get/get.dart';
+
 //Khusus MTK
 
 class DetailProdukController extends GetxController {
-   late String namaProduk;
-   late int harga;
-   late String deskripsi;
-   late String image;
-   var hargabayar = 0.0.obs;
-   var jumlahmakanan = 0.0.obs;
-   var hasilhitung = 0.0.obs;
+  late String namaProduk;
+  late int harga;
+  late String deskripsi;
+  late String image;
+  var subtotal = 0.0.obs;
+  var ppn = 0.0.obs;
+  var hasilhitung = 0.0.obs;
 
-
-   @override
+  @override
   void onInit() {
     super.onInit();
     final arguments = Get.arguments;
@@ -19,22 +19,18 @@ class DetailProdukController extends GetxController {
     harga = arguments['harga'];
     deskripsi = arguments['deskripsi'];
     image = arguments['image'];
-    }
+  }
 
-    void hitung(double hargabayar, double jumlahmakanan) {
+  void hitung(double hargaSatuan, double jumlah) {
+    subtotal.value = hargaSatuan * jumlah;
+    ppn.value = hitungPpn(subtotal.value);
+    hasilhitung.value = subtotal.value + ppn.value;
+  }
 
-      double subtotal = hargabayar * jumlahmakanan;
-      double ppn = 0.0;
-      if (subtotal > 500000 && subtotal < 750000) {
-         ppn = subtotal * 0.02;
-      } else if (subtotal > 750000 && subtotal < 1000000) {
-         ppn = subtotal * 0.03;
-      } else if (subtotal > 1000000) {
-         ppn = subtotal * 0.04;
-      }
-      // double ppn = subtotal * 0.05;
-      // double totalbayar = subtotal + ppn;
-      double totalbayar = subtotal + ppn;
-      hasilhitung.value = totalbayar;
+  static double hitungPpn(double subtotal) {
+    if (subtotal > 1000000) return subtotal * 0.04;
+    if (subtotal > 750000) return subtotal * 0.03;
+    if (subtotal > 500000) return subtotal * 0.02;
+    return 0;
   }
 }
